@@ -3,6 +3,13 @@ name: AIS Stream Worker
 
 on:
   workflow_dispatch:
+  schedule:
+    # Restart every 6 hours (UTC).
+    - cron: '0 */6 * * *'
+
+concurrency:
+  group: ais-stream-worker
+  cancel-in-progress: true
 
 jobs:
   stream:
@@ -43,7 +50,6 @@ jobs:
           const lastHistorySave = new Map();
 
           const baseHeaders = {
-            // New sb_secret_ keys are API keys, not JWTs.
             "apikey": SUPABASE_KEY,
             "Content-Type": "application/json"
           };
