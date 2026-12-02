@@ -43,8 +43,8 @@ jobs:
           const lastHistorySave = new Map();
 
           const baseHeaders = {
+            // New sb_secret_ keys are API keys, not JWTs.
             "apikey": SUPABASE_KEY,
-            "Authorization": "Bearer " + SUPABASE_KEY,
             "Content-Type": "application/json"
           };
 
